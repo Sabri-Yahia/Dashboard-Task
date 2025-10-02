@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Java Script Fundamentals</title>
+    <!-- Animate -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <!-- Fontawesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- Bootstarp -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <!-- Style -->
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container d-flex flex-column">
+      <div class="d-flex justify-content-between align-items-center p-4 mt-3 mb-5 shadow-lg">
+        <h1>Welcome to Dashboard</h1>
+        <a href="./product.html" target="_blank" class="btn btn-info"
+          >Products Page <i class="fa-solid fa-arrow-right"></i
+        ></a>
+      </div>
+      <div class="d-flex justify-content-between mb-3 mt-2">
+        <button class="btn btn-primary py-2 px-3" onclick="openModal()">
+          <i class="fa-solid fa-square-plus mx-2"></i>New Products
+        </button>
+        <button class="btn btn-dark" onclick="showProducts()">
+          Show Products <i class="fa-solid fa-eye mx-2"></i>
+        </button>
+      </div>
+      <table class="table table-dark">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Product Name</th>
+            <th>Product Price</th>
+            <th>Product Qty</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Modal 1 -->
+    <div id="modal" onclick="closeModal()" class="d-none align-items-center">
+      <div
+        onclick="event.stopPropagation()"
+        class="animate__animated animate__fadeInDown col-5 mx-auto bg-white shadow rounded border p-4 d-flex flex-column gap-3"
+      >
+        <h3>Add New Product</h3>
+        <input id="productName" class="form-control" placeholder="Enter New Phone Name" />
+        <input id="productPrice" class="form-control" placeholder="Enter New Phone Price" />
+        <input id="productQty" class="form-control" placeholder="Enter New Phone Qty" />
+        <button class="btn btn-success" onclick="saveNewProduct()">Save</button>
+      </div>
+    </div>
+
+    <!-- Modal 2 -->
+    <div id="modal2" onclick="closeModal2()" class="d-none align-items-center">
+      <div
+        onclick="event.stopPropagation()"
+        class="animate__animated animate__fadeInDown col-5 mx-auto bg-white shadow rounded border p-4 d-flex flex-column gap-3"
+      >
+        <h3>Edit New Product</h3>
+        <input id="productName2" class="form-control" placeholder="Enter New Phone Name" />
+        <input id="productPrice2" class="form-control" placeholder="Enter New Phone Price" />
+        <input id="productQty2" class="form-control" placeholder="Enter New Phone Qty" />
+        <button onclick="editProduct()" class="btn btn-success">Edit</button>
+      </div>
+    </div>
+
+    <!-- Script -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
